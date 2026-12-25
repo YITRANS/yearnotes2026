@@ -111,18 +111,6 @@
   .rw-movie{color:var(--pink)}
   .rw-music{color:var(--blue)}
 
-  /* ---------- masthead wordmark over the wall ---------- */
-  #masthead{
-    position:fixed;left:50%;transform:translateX(-50%);z-index:40;
-    top:calc(16px + env(safe-area-inset-top,0px));
-    margin:0;padding:9px 20px 11px;border-radius:999px;pointer-events:none;
-    background:color-mix(in srgb,var(--bg) 72%,transparent);
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    border:1.5px solid color-mix(in srgb,var(--ink) 55%,transparent);
-    font-size:clamp(17px,2.2vw,21px);font-weight:700;
-    letter-spacing:.08em;line-height:1.15;white-space:nowrap;
-  }
-
   /* ---------- covers: every one the same rectangle, each tilted a touch ---------- */
   .cover{
     /* this cover's width, scaled a touch per item so sizes stagger gently;
@@ -415,10 +403,10 @@
      out in pen green, Latin words in italic Didone, and a crooked
      dashed pen line ruled underneath. Text and placement stay
      exactly as they were — only the lettering changes. */
-  #masthead,.panel-head h2,.mwall-titles h2,.notes-titles h2{
+  .panel-head h2,.mwall-titles h2,.notes-titles h2{
     font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
   }
-  #masthead::after,.panel-head h2::after,.mwall-titles h2::after,
+  .panel-head h2::after,.mwall-titles h2::after,
   .notes-titles h2::after{
     content:"";display:block;width:62%;height:3px;margin-top:7px;
     transform:rotate(-.6deg);border-radius:2px;opacity:.8;
@@ -1431,7 +1419,6 @@
 <body>
 <main class="wall" id="wall"></main>
 
-<h1 id="masthead">yearnotes/2026</h1>
 
 <button id="btn-nav" type="button" aria-label="导航" aria-expanded="false" aria-controls="drawer">
   <span class="ln" aria-hidden="true"></span>
@@ -1897,7 +1884,7 @@ function setBannerTitle(elm, text){
     elm.appendChild(s);
   });
 }
-document.querySelectorAll('#masthead,.mwall-titles h2,.notes-titles h2')
+document.querySelectorAll('.mwall-titles h2,.notes-titles h2')
   .forEach(function(h){ setBannerTitle(h, h.textContent); });
 
 function setNav(open){
